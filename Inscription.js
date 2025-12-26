@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View, TextInput, Button, ScrollView } from 'react-native';
 
 export default function App() {
+  // State variables for form inputs
   const [name, setName] = useState('');
   const [lastName, setLastName] = useState('');
   const [login, setLogin] = useState('');
@@ -9,11 +10,14 @@ export default function App() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [submittedData, setSubmittedData] = useState(null);
 
+  // Handle form submission
   const handleSubmit = () => {
+    // Simple validation for password matching
     if (password !== confirmPassword) {
       alert("Passwords do not match!");
       return;
     }
+    // Save submitted data to state
     setSubmittedData({ name, lastName, login, password });
   };
 
@@ -21,6 +25,7 @@ export default function App() {
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.header}>Registration Form</Text>
 
+      {/* Input fields for user information */}
       <TextInput
         placeholder="Name"
         style={styles.input}
@@ -54,8 +59,10 @@ export default function App() {
         onChangeText={setConfirmPassword}
       />
 
+      {/* Submit button */}
       <Button title="Submit" onPress={handleSubmit} />
 
+      {/* Display submitted data */}
       {submittedData && (
         <View style={styles.result}>
           <Text>Submitted Data:</Text>
@@ -68,6 +75,7 @@ export default function App() {
   );
 }
 
+// Styles for the form
 const styles = StyleSheet.create({
   container: {
     padding: 20,
